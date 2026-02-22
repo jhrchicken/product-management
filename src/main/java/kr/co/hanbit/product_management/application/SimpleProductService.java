@@ -1,0 +1,63 @@
+package kr.co.hanbit.product_management.application;
+
+import kr.co.hanbit.product_management.domain.Product;
+import kr.co.hanbit.product_management.infrastructure.ListProductRespository;
+import kr.co.hanbit.product_management.presentation.ProductDto;
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class SimpleProductService {
+
+    private ListProductRespository listProductRespository;
+    private ModelMapper modelMapper;
+
+    @Autowired
+    SimpleProductService(ListProductRespository listProductRespository, ModelMapper modelMapper) {
+        this.listProductRespository = listProductRespository;
+        this.modelMapper = modelMapper;
+    }
+
+    public ProductDto add(ProductDto productDto) {
+        Product product = modelMapper.map(productDto, Product.class);
+        Product savedProduct = listProductRespository.add(product);
+        ProductDto savedProductDto = modelMapper.map(savedProduct, ProductDto.class);
+        return savedProductDto;
+    }
+
+    public ProductDto findById(Long id) {
+        Product product = listProductRespository.findById(id);
+        ProductDto productDto = modelMapper.map(product, ProductDto.class);
+        return productDto;
+    }
+
+    public List<ProductDto> findAll() {
+        List<Product> products = listProductRespository.findAll();
+        List<ProductDto> productDtos = products.stream()
+                .map(product -> modelMapper.map(product, ProductDto.class))
+                .toList();
+        return productDtos;
+    }
+
+    public List<ProductDto> findByNameContaining(String name) {
+        List<Product> products = listProductRespository.findByNameContaining(name);
+        List<ProductDto> productDtos = products.stream()
+                .map(product -> modelMapper.map(product, ProductDto.class))
+                .toList();
+        return productDtos;
+    }
+
+    public ProductDto update(ProductDto productDto) {
+        Product product = modelMapper.map(productDto, Product.class);
+        Product updatedProduct = listProductRespository.update(product);
+        ProductDto updatedProductDto = modelMapper.map(updatedProduct, ProductDto.class);
+        return updatedProductDto;
+    }
+
+    public void delete(Long id) {
+        listProductRespository.delete(id);
+    }
+}
