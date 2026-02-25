@@ -1,5 +1,6 @@
 package kr.co.hanbit.product_management.presentation;
 
+import jakarta.validation.Valid;
 import kr.co.hanbit.product_management.application.SimpleProductService;
 import kr.co.hanbit.product_management.domain.Product;
 import kr.co.hanbit.product_management.infrastructure.ListProductRespository;
@@ -19,7 +20,7 @@ public class ProductController {
     }
 
     @RequestMapping(value = "/products", method = RequestMethod.POST)
-    public ProductDto createProdect(@RequestBody ProductDto productDto) {
+    public ProductDto createProdect(@Valid @RequestBody ProductDto productDto) {
         return simpleProductService.add(productDto);
     }
 
