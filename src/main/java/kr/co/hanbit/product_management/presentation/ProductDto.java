@@ -3,6 +3,8 @@ package kr.co.hanbit.product_management.presentation;
 import jakarta.validation.constraints.NotNull;
 import kr.co.hanbit.product_management.domain.Product;
 
+import java.util.Objects;
+
 public class ProductDto {
     private Long id;
 
@@ -60,6 +62,18 @@ public class ProductDto {
 
     public Integer getAmount() {
         return amount;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        ProductDto that = (ProductDto) o;
+        return Objects.equals(id, that.id) && Objects.equals(name, that.name) && Objects.equals(price, that.price) && Objects.equals(amount, that.amount);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, name, price, amount);
     }
 
     public static Product toEntity(ProductDto productDto) {
